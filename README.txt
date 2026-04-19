@@ -100,6 +100,18 @@ MAIN FEATURES
     Before saving, the app checks if the file was modified externally. If so, it prevents
     data loss by refusing the save operation.
 
+  - Diagnostics panel
+    Use the Diagnostics button in the top bar to view runtime environment details,
+    startup warnings, active limits, log file location, and watcher state.
+
+  - Large-sheet stability guardrail
+    To prevent memory-related crashes, the app loads up to a safe in-memory row cap.
+    If the sheet exceeds the cap, the app warns you and logs the event.
+
+  - Production logging
+    Operational warnings are written to efm_app.log with file rotation.
+    Use this for troubleshooting and release validation.
+
 
 HOW TO USE THE APP
 ------------------
@@ -214,6 +226,8 @@ This project is built with:
   - OpenPyXL for reading and writing Excel files
   - PyInstaller for packaging the app into a Windows build
 
+Dependencies are pinned in requirements.txt to reduce compatibility drift.
+
 The main application logic is in main.py.
 
 
@@ -237,6 +251,26 @@ SAMPLE FILES
 
 The project includes sample Excel data you can use to test the app.
 Open the workbook and import it into the app to see how the form is generated.
+
+
+RELEASE ARTIFACTS
+-----------------
+
+  - RELEASE_CHECKLIST.txt
+    Release gate checklist for validation and rollback handling.
+
+  - SMOKE_TEST_PLAN.txt
+    Quick test workflow to validate core app behavior after code changes.
+
+  - preflight_check.py / PRE_RELEASE_CHECK.bat
+    Automated pre-release gate that checks:
+      - Python version compatibility
+      - Installed dependency versions against requirements.txt
+      - main.py parse validity
+      - Writable app directory/log paths
+
+    Run this before packaging:
+      PRE_RELEASE_CHECK.bat
 
 
 BEST PRACTICES

@@ -1,0 +1,53 @@
+EXCEL FORM MANAGER - RELEASE CHECKLIST
+======================================
+
+Pre-Release Validation
+----------------------
+1. Run PRE_RELEASE_CHECK.bat and confirm PASS.
+2. Install dependencies from requirements.txt in a clean virtual environment.
+3. Run app once and verify Diagnostics shows:
+   - Python version
+   - openpyxl version
+   - writable log path
+4. Open at least 3 workbook profiles:
+   - small (<1k rows)
+   - medium (5k-20k rows)
+   - large (>50k rows) to confirm guardrail warning behavior
+5. Validate core CRUD:
+   - add record
+   - edit record
+   - delete record
+   - search and open record
+6. Validate backup and restore workflow.
+7. Validate add/delete column workflow.
+8. Validate duplicate ID flow:
+   - duplicates blocked mode
+   - duplicates allowed mode
+9. Validate app behavior when workbook is open in Excel (file lock handling).
+10. Validate watcher behavior:
+   - external edit in Excel
+   - unsaved form edits are not overwritten
+11. Confirm efm_app.log and .efm_audit.csv are generated and append entries.
+
+Build Validation
+----------------
+1. Build with BUILD_EXE.bat.
+2. Launch built app from output folder.
+3. Repeat a reduced smoke test from built artifact (CRUD + search + restore backup).
+
+Release Gate
+------------
+Release only if all conditions are true:
+1. No crash in 30-minute manual soak test.
+2. No data-loss scenario reproduced in save/delete/edit tests.
+3. No blocking errors in log during core workflows.
+4. All nonfatal warnings are reviewed and accepted.
+
+Rollback Plan
+-------------
+1. Keep previous known-good build folder.
+2. If release issues occur:
+   - stop distribution of current build
+   - restore previous build
+   - restore affected workbooks from efm_backups
+   - review efm_app.log and .efm_audit.csv for incident timeline

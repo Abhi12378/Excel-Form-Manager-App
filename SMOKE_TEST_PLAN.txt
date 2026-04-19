@@ -1,0 +1,33 @@
+EXCEL FORM MANAGER - SMOKE TEST PLAN
+====================================
+
+Goal
+----
+Quickly verify that the app is usable and data-safe after changes or before release.
+
+Test Data
+---------
+1. A workbook with ID, Name, Date, Amount columns.
+2. A workbook with duplicate IDs.
+3. A workbook with >50,000 rows.
+
+Smoke Steps
+-----------
+1. Launch app and import workbook.
+2. Check Diagnostics panel for environment info and warnings.
+3. Add one new record and save.
+4. Edit the same record and save.
+5. Search by ID and open target record.
+6. Delete one record and confirm list/stats update.
+7. Add a new column, then clear that column value for a selected row.
+8. Restore latest backup and confirm sheet reload works.
+9. Open workbook in Excel and try save from app; confirm clear lock error message.
+10. Modify workbook externally and confirm watcher auto-refresh behavior.
+
+Pass Criteria
+-------------
+1. No app crash.
+2. Data in workbook matches user actions.
+3. Backup files are created.
+4. Audit file entries are appended.
+5. Log file has no repeated critical failures.
